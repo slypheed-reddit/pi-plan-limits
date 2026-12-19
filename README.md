@@ -59,6 +59,8 @@ pi install git:github.com/bishalr0y/pi-plan-limits
 | Codex | `openai-codex` | 5h, weekly | pi `openai-codex` login (`/login`) |
 | Cursor | `cursor` (from [pi-cursor-sdk](https://www.npmjs.com/package/pi-cursor-sdk)) | included usage per period (weekly/monthly) | `CURSOR_API_KEY`; cursor-agent login; Cursor app; pi `cursor` key |
 | Copilot | `github-copilot` | monthly AI credits, with counts in `/plan-limits` (Free plan: chat, completions) | GitHub token from pi `github-copilot` login (`/login`, incl. Enterprise); `COPILOT_GITHUB_TOKEN`; copilot.vim / Copilot CLI `~/.config/github-copilot/apps.json` |
+| Z.AI | `zai` | 5h, weekly on newer plans; MCP tool calls in `/plan-limits` | pi `zai` key (`ZAI_API_KEY`) |
+| Z.AI (China) | `zai-coding-cn` | 5h, weekly on newer plans; MCP tool calls in `/plan-limits` | pi `zai-coding-cn` key (`ZAI_CODING_CN_API_KEY`) |
 
 An adapter turns on only when pi has one of its providers registered. A provider without credentials is hidden from the footer and shown with the reason in `/plan-limits`.
 
@@ -115,7 +117,7 @@ pi -e . -p "/plan-limits"                        # one-off run without installin
 pi install /path/to/pi-plan-limits               # local dev install, then /reload after edits
 ```
 
-Parser tests run against recorded responses in `test/fixtures/` with tokens removed. The Codex fixture and `copilot-user.json` (an older premium-request plan) are synthetic, based on CodexBar, until real responses are recorded. `copilot-user-free.json` is a real Copilot Free response. `copilot-user-paid.json` is a paid, usage-billed response from #1, with synthetic numbers.
+Parser tests run against recorded responses in `test/fixtures/` with tokens removed. The Codex fixture and `copilot-user.json` (an older premium-request plan) are synthetic, based on CodexBar, until real responses are recorded. The Z.AI fixtures are synthetic too, based on CodexBar's fixtures and one legacy-plan response shape. `copilot-user-free.json` is a real Copilot Free response. `copilot-user-paid.json` is a paid, usage-billed response from #1, with synthetic numbers.
 
 ## Releasing
 
