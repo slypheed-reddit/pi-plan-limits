@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- Z.AI (GLM Coding Plan): the footer shows the 5-hour window, and newer plans also the weekly one. `/plan-limits` adds the monthly MCP tool-call allowance with its count, e.g. `0 / 100 calls`. Both the global (`zai`, `ZAI_API_KEY`) and China (`zai-coding-cn`, `ZAI_CODING_CN_API_KEY`) hosts are supported; pi's existing key is all it needs.
+
 ## [0.5.0] - 2026-12-14
 
 ### Added

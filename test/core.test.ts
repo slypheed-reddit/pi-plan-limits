@@ -173,7 +173,7 @@ test("cache: put ignores older data and keeps known plan", () => {
 
 test("adapters are auto-discovered and gated by registered providers", async () => {
   const all = await loadAdapters();
-  assert.deepEqual(all.map((a) => a.id), ["claude", "codex", "cursor", "copilot"]);
+  assert.deepEqual(all.map((a) => a.id), ["claude", "codex", "cursor", "copilot", "zai", "zai-cn"]);
   // pi-cursor-sdk not installed
   const enabled = enabledAdapters(all, ["anthropic", "openai-codex", "github-copilot"]);
   assert.deepEqual(enabled.map((a) => a.id), ["claude", "codex", "copilot"]);
